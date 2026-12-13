@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/common :: head('图书详情')}"></head><body>
+<nav th:replace="~{fragments/common :: navbar}"></nav>
+<main class="container-xl main-section"><a class="back-link" th:href="@{/books}">← 返回馆藏检索</a><div th:replace="~{fragments/common :: flash}"></div>
+    <section class="detail-layout"><div class="book-cover detail-cover" th:classappend="|cover-${book.id % 4}|"><span th:text="${book.category.name}">分类</span><strong th:text="${book.title}">书名</strong><small th:text="${book.author}">作者</small></div>
+        <div class="detail-content"><span class="section-tag" th:text="${book.category.name}">分类</span><h1 th:text="${book.title}">书名</h1><p class="detail-author" th:text="|${book.author} · 著|">作者</p><p class="detail-description" th:text="${book.description}">简介</p>
+            <dl class="book-metadata"><div><dt>ISBN</dt><dd th:text="${book.isbn}"></dd></div><div><dt>出版社</dt><dd th:text="${book.publisher}"></dd></div><div><dt>馆藏位置</dt><dd th:text="${book.shelfLocation}"></dd></div><div><dt>可借数量</dt><dd th:text="|${book.availableCopies} / ${book.totalCopies} 册|"></dd></div></dl>
+            <form sec:authorize="isAuthenticated() and !hasRole('ADMIN')" th:if="${book.availableCopies > 0}" th:action="@{/cart/add}" method="post" class="add-form"><input type="hidden" name="bookId" th:value="${book.id}"><label>数量<select class="form-select" name="quantity"><option value="1">1册</option><option value="2" th:disabled="${book.availableCopies < 2}">2册</option></select></label><button class="button button-primary" type="submit">加入借阅暂存架</button></form>
+            <div class="alert alert-warning" th:if="${book.availableCopies == 0}">当前馆藏已全部借出，可稍后再来查看。</div><a sec:authorize="isAnonymous()" class="button button-primary" th:href="@{/login}">登录后借阅</a>
+        </div></section></main><footer th:replace="~{fragments/common :: footer}"></footer></body></html>

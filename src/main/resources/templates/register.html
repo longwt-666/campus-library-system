@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('读者注册')}"></head><body>
+<nav th:replace="~{fragments/common :: navbar}"></nav>
+<main class="auth-shell container-xl">
+    <section class="auth-intro"><span class="section-tag">JOIN THE LIBRARY</span><h1>从一本书<br>认识更大的世界</h1><p>注册读者账户，建立个人借阅记录。邮箱仅用于接收借阅确认通知。</p></section>
+    <section class="auth-card"><h2>读者注册</h2><p class="muted">所有字段均为必填项</p>
+        <div class="alert alert-danger" th:if="${#fields.hasGlobalErrors()}" th:each="e : ${#fields.globalErrors()}" th:text="${e}">注册错误</div>
+        <form th:action="@{/register}" th:object="${form}" method="post" class="stack-form">
+            <label>用户名<input class="form-control" th:field="*{username}" autocomplete="username" placeholder="4—20位字母、数字或下划线" required><span class="field-error" th:errors="*{username}"></span></label>
+            <label>姓名<input class="form-control" th:field="*{displayName}" autocomplete="name" required><span class="field-error" th:errors="*{displayName}"></span></label>
+            <label>QQ邮箱<input class="form-control" type="email" th:field="*{email}" autocomplete="email" placeholder="用于接收借阅通知" required><span class="field-error" th:errors="*{email}"></span></label>
+            <label>密码<input class="form-control" type="password" th:field="*{password}" autocomplete="new-password" placeholder="至少8位" required><span class="field-error" th:errors="*{password}"></span></label>
+            <label>确认密码<input class="form-control" type="password" th:field="*{confirmPassword}" autocomplete="new-password" required><span class="field-error" th:errors="*{confirmPassword}"></span></label>
+            <button class="button button-primary w-100" type="submit">创建读者账户</button>
+        </form><p class="auth-switch">已有账户？<a th:href="@{/login}">返回登录</a></p>
+    </section>
+</main><footer th:replace="~{fragments/common :: footer}"></footer></body></html>

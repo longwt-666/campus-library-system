@@ -1,0 +1,3 @@
+<div class="admin-nav" th:fragment="nav" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <div class="container-xl admin-nav-inner"><strong>管理工作台</strong><div><a sec:authorize="hasRole('ADMIN')" th:href="@{/admin}">数据概览</a><a th:href="@{/admin/books}">图书管理</a><a th:href="@{/admin/orders}">借阅管理</a><a th:href="@{/admin/users}">读者管理</a><a th:href="@{/admin/logs}">行为日志</a></div></div>
+</div>

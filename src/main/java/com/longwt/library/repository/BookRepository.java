@@ -7,7 +7,7 @@ import org.springframework.data.repository.query.Param;
 import java.util.Optional;
 
 /**
- * AI辅助：图书查询与悲观写锁查询部分由AI生成，并经流程测试核对。
+ * 图书数据访问接口，提供动态条件查询与悲观写锁查询。
  */
 public interface BookRepository extends JpaRepository<Book, Long>, JpaSpecificationExecutor<Book> {
     boolean existsByIsbn(String isbn);

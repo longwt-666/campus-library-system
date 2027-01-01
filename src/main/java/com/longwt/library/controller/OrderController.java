@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 /**
- * AI辅助：读者借阅接口的请求处理部分由AI生成，并经浏览器流程核对。
+ * 读者借阅单提交、历史列表、详情查询与待确认取消接口。
  */
 @Controller
 @RequestMapping("/orders")

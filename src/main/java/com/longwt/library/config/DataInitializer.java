@@ -13,7 +13,7 @@ import org.springframework.util.StringUtils;
 import java.util.*;
 
 /**
- * AI辅助：初始账户与馆藏数据初始化部分由AI生成，并经启动验证。
+ * 启动时按ISBN与用户名幂等初始化演示账户、分类与馆藏。
  */
 @Component
 @Profile("!test")

@@ -11,7 +11,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 /**
- * AI辅助：借阅统计聚合部分由AI生成，并经页面验收核对。
+ * 汇总借阅趋势、分类构成、热门图书与借阅状态统计。
  */
 @Service
 public class StatsService {

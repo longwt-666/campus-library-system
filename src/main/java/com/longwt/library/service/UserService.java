@@ -12,7 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 /**
- * AI辅助：用户注册、认证与账户维护部分由AI生成，并经测试核对。
+ * 负责Spring Security用户加载、注册校验、密码编码与账户启停。
  */
 @Service
 public class UserService implements UserDetailsService {

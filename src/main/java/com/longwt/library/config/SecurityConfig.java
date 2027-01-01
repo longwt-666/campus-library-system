@@ -9,7 +9,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
 /**
- * AI辅助：Kimi生成安全链初稿；公开路径、角色鉴权、CSRF与注销行为已经MockMvc和浏览器验证。
+ * AI辅助：安全访问控制部分由AI生成，并经权限测试与人工核对。
  */
 @Configuration
 @EnableWebSecurity

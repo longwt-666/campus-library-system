@@ -12,7 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 /**
- * AI辅助：Kimi生成注册与用户查询初稿；密码哈希和重复注册场景已经单元测试验证。
+ * AI辅助：用户注册、认证与账户维护部分由AI生成，并经测试核对。
  */
 @Service
 public class UserService implements UserDetailsService {

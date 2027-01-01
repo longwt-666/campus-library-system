@@ -11,7 +11,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 /**
- * AI辅助：Kimi生成统计聚合初稿；图表数据已通过真实借阅流程和ECharts渲染检查。
+ * AI辅助：借阅统计聚合部分由AI生成，并经页面验收核对。
  */
 @Service
 public class StatsService {

@@ -13,7 +13,7 @@ import org.springframework.util.StringUtils;
 import java.util.*;
 
 /**
- * AI辅助：Kimi生成演示数据初稿；初始口令仅来自环境变量，密码落库前使用BCrypt编码。
+ * AI辅助：初始账户与馆藏数据初始化部分由AI生成，并经启动验证。
  */
 @Component
 @Profile("!test")
@@ -67,7 +67,7 @@ public class DataInitializer implements CommandLineRunner {
         return categories.findByName(name).orElseGet(() -> categories.save(new Category(name, description)));
     }
     private void addBook(String title, String author, String isbn, String publisher, String description, String shelf, int copies, Category category) {
-        // AI辅助：按ISBN幂等补充馆藏，重启不会覆盖已有库存或借阅数据。
+        // 按ISBN幂等补充馆藏，重启不覆盖已有库存或借阅数据。
         if (books.existsByIsbn(isbn)) return;
         Book book = new Book(); book.setTitle(title); book.setAuthor(author); book.setIsbn(isbn); book.setPublisher(publisher);
         book.setDescription(description); book.setShelfLocation(shelf); book.setTotalCopies(copies); book.setAvailableCopies(copies);

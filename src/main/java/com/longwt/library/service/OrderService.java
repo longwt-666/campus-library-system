@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * AI辅助：Kimi生成业务代码初稿；事务边界、库存锁定和状态流转已经自动化测试与浏览器验收核对。
+ * AI辅助：借阅单事务与状态流转部分由AI生成，并经测试核对。
  */
 @Service
 public class OrderService {

@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * AI辅助：Kimi生成检索与馆藏维护初稿；新增库存计算缺陷已在浏览器验收中发现并修复。
+ * AI辅助：图书检索与馆藏维护部分由AI生成，并经测试核对。
  */
 @Service
 public class BookService {

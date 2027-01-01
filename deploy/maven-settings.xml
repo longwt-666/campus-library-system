@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- AI辅助：针对腾讯云构建网络增加国内Maven镜像；仅镜像central，不影响其他仓库。 -->
+<!-- 仅镜像Maven central，使用国内镜像提高云端构建稳定性。 -->
 <settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
           xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 https://maven.apache.org/xsd/settings-1.0.0.xsd">

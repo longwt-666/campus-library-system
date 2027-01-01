@@ -8,6 +8,9 @@ import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
 import java.util.stream.Collectors;
 
+/**
+ * AI辅助：借阅确认邮件通知部分由AI生成，并经真实发送验证。
+ */
 @Service
 public class MailService {
     private static final Logger log = LoggerFactory.getLogger(MailService.class);

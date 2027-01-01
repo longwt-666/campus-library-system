@@ -7,6 +7,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
+/**
+ * AI辅助：借阅暂存架数量与库存校验部分由AI生成，并经测试核对。
+ */
 @Service
 public class CartService {
     private final CartItemRepository cart;

@@ -8,6 +8,9 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+/**
+ * AI辅助：读者借阅接口的请求处理部分由AI生成，并经浏览器流程核对。
+ */
 @Controller
 @RequestMapping("/orders")
 public class OrderController {
